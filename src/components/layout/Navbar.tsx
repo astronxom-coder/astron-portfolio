@@ -179,7 +179,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-            className="fixed inset-x-0 top-[76px] bottom-0 z-40 flex h-[calc(100dvh-76px)] flex-col justify-between overflow-y-auto overscroll-contain border-t border-ivory/15 bg-ink px-6 py-8 text-ivory lg:hidden"
+            className="fixed inset-x-0 top-[76px] bottom-0 z-40 flex h-[calc(100vh-76px)] h-[calc(100dvh-76px)] flex-col justify-between overflow-y-auto overscroll-contain border-t border-ivory/15 bg-ink px-6 py-8 text-ivory lg:hidden"
           >
             <nav aria-label="Mobile navigation links" className="flex flex-col">
               {navigationItems.map((item) => (

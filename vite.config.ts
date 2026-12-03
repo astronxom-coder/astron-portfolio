@@ -10,7 +10,7 @@ export default defineConfig({
     },
   },
   build: {
-    target: 'es2022',
+    target: 'es2019',
     sourcemap: false,
     rollupOptions: {
       output: {

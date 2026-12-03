@@ -1,4 +1,4 @@
-const CACHE_NAME = 'astron-portfolio-v2';
+const CACHE_NAME = 'astron-portfolio-v3';
 
 const APP_SHELL_URLS = [
   '/',

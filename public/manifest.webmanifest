@@ -1,14 +1,13 @@
 {
-  "name": "ASTRON XOM — Software Engineer Portfolio",
+  "id": "/",
+  "name": "ASTRON XOM — Software Engineer",
   "short_name": "ASTRON XOM",
   "description": "Personal software engineering portfolio of ASTRON XOM showcasing full-stack web applications, multi-tenant SaaS architecture, and real product case studies.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#F5F3EE",
   "theme_color": "#101827",
-  "categories": ["business", "productivity", "technology"],
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -27,20 +26,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Selected Projects",
-      "short_name": "Projects",
-      "url": "/#work",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Contact ASTRON XOM",
-      "short_name": "Contact",
-      "url": "/#contact",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
