@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "ASTRON XOM",
+    "slug": "astron-xom-portfolio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "astronxom",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#101827"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.astronxom.portfolio",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.astronxom.portfolio",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#101827"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "portfolioUrl": "https://astron-portfolio.vercel.app"
+    }
+  }
+}

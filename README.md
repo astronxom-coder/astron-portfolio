@@ -94,6 +94,12 @@ All personal details, technologies, and project case studies are separated clean
 
 ---
 
+## Native Mobile App (iOS & Android)
+
+A full native **React Native + Expo** mobile app lives in [`mobile/`](mobile/README.md) with offline-bundled project media, native tab & case-study stack navigation, 1024×1024 store icons, and preconfigured **EAS Build** profiles for direct Android `.apk`, Google Play Store `.aab`, and Apple App Store `.ipa` releases.
+
+---
+
 ## Architecture Overview
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the complete folder architecture, routing model, media fallback design, and motion strategy.
