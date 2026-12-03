@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#101827" />
+  <rect x="6" y="6" width="52" height="52" stroke="#F5F3EE" stroke-opacity="0.22" stroke-width="1.5" />
+  <rect x="6" y="6" width="12" height="12" fill="#315CFF" />
+  <circle cx="52" cy="52" r="4" fill="#C7F36B" />
+  <text x="32" y="40" text-anchor="middle" fill="#F5F3EE" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="22" font-weight="700" letter-spacing="-1">AX</text>
+</svg>
