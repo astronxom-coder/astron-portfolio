@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update with your deployed canonical domain
-Sitemap: https://your-portfolio-domain.example/sitemap.xml
+Sitemap: https://astron-portfolio.vercel.app/sitemap.xml

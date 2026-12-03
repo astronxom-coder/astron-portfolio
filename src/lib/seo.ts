@@ -6,7 +6,7 @@ export function getSiteUrl(): string {
   if (typeof window !== 'undefined' && window.location.origin) {
     return window.location.origin;
   }
-  return 'https://your-portfolio-domain.example';
+  return 'https://astron-portfolio.vercel.app';
 }
 
 export function buildCanonicalUrl(pathname: string): string {
