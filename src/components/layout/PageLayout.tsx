@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CustomCursor } from '@/components/layout/CustomCursor';
+import { InstallAppPrompt } from '@/components/ui/InstallAppPrompt';
 
 interface PageLayoutProps {
   children: ReactNode;
@@ -19,6 +20,7 @@ export function PageLayout({ children }: PageLayoutProps) {
         {children}
       </main>
       <Footer />
+      <InstallAppPrompt />
     </div>
   );
 }
