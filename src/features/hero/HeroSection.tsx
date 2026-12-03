@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Code2, MapPin } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { ensureGsapRegistered, gsap } from '@/animations/gsapConfig';
+import { ensureGsapRegistered, gsap, isMobileTouchViewport } from '@/animations/gsapConfig';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useKampalaClock } from '@/hooks/useKampalaClock';
 import { Button } from '@/components/ui/Button';
@@ -19,7 +19,7 @@ export function HeroSection() {
   const hasHeroVideo = Boolean(profile.heroVideo?.webmSrc || profile.heroVideo?.mp4Src);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || isMobileTouchViewport() || !sectionRef.current) return;
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {

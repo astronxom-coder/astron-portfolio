@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { engineeringPhilosophy } from '@/data/philosophy';
-import { ensureGsapRegistered, gsap } from '@/animations/gsapConfig';
+import { ensureGsapRegistered, gsap, isMobileTouchViewport } from '@/animations/gsapConfig';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
@@ -9,7 +9,7 @@ export function PhilosophySection() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || isMobileTouchViewport() || !sectionRef.current) return;
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {

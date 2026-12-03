@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { profile } from '@/data/profile';
-import { ensureGsapRegistered, gsap } from '@/animations/gsapConfig';
+import { ensureGsapRegistered, gsap, isMobileTouchViewport } from '@/animations/gsapConfig';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
@@ -10,7 +10,7 @@ export function AboutSection() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || isMobileTouchViewport() || !sectionRef.current) return;
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {

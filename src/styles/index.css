@@ -42,6 +42,7 @@
   body {
     overflow-x: clip;
     min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,

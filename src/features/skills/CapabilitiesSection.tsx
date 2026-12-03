@@ -99,10 +99,9 @@ export function CapabilitiesSection() {
           {visibleCategories.map((category) => (
             <motion.div
               key={category.id}
-              layout
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
               className="grid gap-6 border-b border-ink/10 pb-12 last:border-b-0 last:pb-0 lg:grid-cols-12"
             >
               <div className="lg:col-span-4">

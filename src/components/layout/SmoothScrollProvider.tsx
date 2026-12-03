@@ -1,7 +1,12 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
-import { ensureGsapRegistered, gsap, ScrollTrigger } from '@/animations/gsapConfig';
+import {
+  ensureGsapRegistered,
+  gsap,
+  isMobileTouchViewport,
+  ScrollTrigger,
+} from '@/animations/gsapConfig';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface SmoothScrollProviderProps {
@@ -14,11 +19,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   // Initialize Lenis smoothly synced with GSAP ScrollTrigger on desktop fine-pointer devices only
   useEffect(() => {
-    ensureGsapRegistered();
-
-    if (reducedMotion || typeof window === 'undefined') return;
+    if (reducedMotion || isMobileTouchViewport() || typeof window === 'undefined') return;
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     if (!isFinePointer) return;
+
+    ensureGsapRegistered();
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -56,7 +61,9 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
 
     window.scrollTo({ top: 0, behavior: 'auto' });
-    ScrollTrigger.refresh();
+    if (!isMobileTouchViewport()) {
+      ScrollTrigger.refresh();
+    }
   }, [pathname, hash, reducedMotion]);
 
   return <>{children}</>;
