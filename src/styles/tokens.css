@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Design Tokens — Editorial Software Engineering Portfolio
+   Palette: Primary Ink, Warm Ivory, Electric Blue, Accent Lime, Muted Slate
+   ========================================================================== */
+
+:root {
+  /* Brand & Surface Colors */
+  --color-ink: #101827;
+  --color-ink-soft: #1a2436;
+  --color-ink-deep: #0b111c;
+  --color-ivory: #f5f3ee;
+  --color-ivory-muted: #eae6dc;
+  --color-electric: #315cff;
+  --color-electric-hover: #2149e0;
+  --color-lime: #c7f36b;
+  --color-muted: #788294;
+  --color-muted-on-dark: #9ba5b8;
+  --color-white: #ffffff;
+
+  /* Structural Rules */
+  --rule-light: rgba(16, 24, 39, 0.12);
+  --rule-light-strong: rgba(16, 24, 39, 0.24);
+  --rule-dark: rgba(245, 243, 238, 0.14);
+  --rule-dark-strong: rgba(245, 243, 238, 0.28);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --nav-height: 76px;
+}

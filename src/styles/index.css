@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --color-ink: #101827;
+  --color-ink-soft: #1a2436;
+  --color-ink-deep: #0b111c;
+  --color-ivory: #f5f3ee;
+  --color-ivory-muted: #eae6dc;
+  --color-electric: #315cff;
+  --color-electric-hover: #2149e0;
+  --color-lime: #c7f36b;
+  --color-muted: #788294;
+  --color-muted-dark: #9ba5b8;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* When Lenis takes over on desktop, avoid conflicting native smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial architectural grid backdrop */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 39, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 39, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 238, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Editorial hairline divider */
+.editorial-rule {
+  border-color: var(--rule-light);
+}
+
+.editorial-rule-dark {
+  border-color: var(--rule-dark);
+}
+
+/* Custom desktop cursor active state (only applied on fine pointers) */
+@media (pointer: fine) {
+  body.has-custom-cursor {
+    cursor: auto;
+  }
+}
+
+/* Skip to content accessibility link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Respect reduced-motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
