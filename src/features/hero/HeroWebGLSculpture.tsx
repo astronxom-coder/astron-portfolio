@@ -86,8 +86,8 @@ const FRAGMENT_SHADER_SRC = `
   void main() {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / min(uResolution.x, uResolution.y);
 
-    vec3 ro = vec3(0.0, 0.0, 3.15);
-    vec3 rd = normalize(vec3(uv, -1.65));
+    vec3 ro = vec3(0.0, 0.0, 3.95);
+    vec3 rd = normalize(vec3(uv, -1.55));
 
     float t = 0.0;
     bool hit = false;

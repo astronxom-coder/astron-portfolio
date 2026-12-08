@@ -171,7 +171,7 @@ export function HeroSection({ introDone = true }: HeroSectionProps) {
             <h1
               ref={headlineRef}
               aria-label={profile.heroHeadline}
-              className="font-art text-[clamp(1.75rem,5vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-canvas"
+              className="font-art text-[clamp(1.55rem,4.05vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-canvas"
             >
               <span className="block overflow-hidden py-0.5">
                 <span className="hero-split-word inline-block">I TURN</span>{' '}
