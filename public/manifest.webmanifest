@@ -2,12 +2,12 @@
   "id": "/",
   "name": "ASTRON XOM — Software Engineer",
   "short_name": "ASTRON XOM",
-  "description": "Personal software engineering portfolio of ASTRON XOM showcasing full-stack web applications, multi-tenant SaaS architecture, and real product case studies.",
+  "description": "Personal software engineering portfolio of ASTRON XOM — turning ideas into digital experiences through full-stack architecture and real product case studies.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F5F3EE",
-  "theme_color": "#101827",
+  "background_color": "#F8F4EC",
+  "theme_color": "#171326",
   "icons": [
     {
       "src": "/icons/icon-192.png",

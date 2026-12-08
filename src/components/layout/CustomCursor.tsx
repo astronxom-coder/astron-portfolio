@@ -86,10 +86,10 @@ export function CustomCursor() {
         isVisible ? 'opacity-100' : 'opacity-0'
       } ${
         cursorLabel
-          ? 'h-16 w-16 border border-electric bg-electric text-white shadow-sm'
+          ? 'h-16 w-16 border border-coral bg-coral text-plum shadow-md'
           : isInteractive
-            ? 'h-9 w-9 border border-electric bg-electric/12'
-            : 'h-5 w-5 border border-ink/40 bg-transparent'
+            ? 'h-9 w-9 border border-lime bg-lime/20'
+            : 'h-5 w-5 border border-coral/60 bg-transparent'
       }`}
     >
       {cursorLabel && (

@@ -1,125 +1,45 @@
-# Personal Software Engineer Portfolio
+# ASTRON XOM — Creative Software Engineer Portfolio
 
-A custom-engineered personal software engineering portfolio designed around editorial typography, intentional motion, clean architecture, and detailed case studies for real-world products.
+An expressive, art-directed personal software engineering portfolio built with React 19, TypeScript, Vite 6, Tailwind CSS 4, GSAP ScrollTrigger, Framer Motion, Lenis, and a custom zero-dependency GLSL WebGL generative sculpture.
 
+> **Live Website:** https://astron-portfolio.vercel.app  
 > **Positioning:** Software Engineer | Full-Stack Developer | Product Builder — Uganda
 
 ---
 
-## Highlights
+## Creative & Technical Highlights
 
-- **Distinctive Editorial Visual Identity:** Built on a warm ivory (`#F5F3EE`) and deep ink (`#101827`) editorial system with electric blue (`#315CFF`) interactive accents, lime (`#C7F36B`) status signals, and Space Grotesk / Inter / IBM Plex Mono typography.
-- **Data-Driven Case Studies:** Dedicated routes (`/work/:slug`) with problem/solution breakdowns, engineering highlights, layered architecture views, interactive screenshot lightbox galleries, and optional lazy-loaded WebM/MP4 video showcases for:
-  1. **AROXY School** — Multi-tenant school management SaaS platform for the Ugandan education environment.
-  2. **AROXY Technologies** — Corporate technology website (preserving the existing AROXY brand identity).
-  3. **Emirates High School** — Client-facing institutional school website.
-- **Honest Capability Representation:** Technologies categorized across Frontend, Mobile, Backend, Databases, and Tools with configurable status labels (`Experienced`, `Building`, `Practicing`, `Learning`) instead of fabricated percentages.
-- **Motion Discipline & Accessibility:** GSAP ScrollTrigger storytelling + Framer Motion transitions + desktop Lenis smooth scroll with full `prefers-reduced-motion` support and native mobile touch performance.
-- **Zero Fabricated Content:** Personal metadata, URLs, portrait, screenshots, and resume use explicit, cleanly documented placeholders so nothing is misrepresented.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Framework | React 19 + TypeScript (Strict Mode) |
-| Build Tool | Vite 6 |
-| Styling | Tailwind CSS v4 + CSS Design Tokens |
-| Motion | GSAP + ScrollTrigger, Framer Motion, Lenis |
-| Routing | React Router v7 (lazy-loaded secondary routes) |
-| Icons | Lucide React |
-| Code Quality | ESLint 9, TypeScript-ESLint, Prettier |
+- **Distinct Visual Chapters:** Built around an experimental studio palette — Midnight Plum (`#171326`), Electric Coral (`#FF604A`), Digital Lavender (`#A78BFA`), Warm Canvas (`#F8F4EC`), and Acid Lime (`#D8FF64`) — pairing **Syne**, **Space Grotesk**, **Inter**, and **IBM Plex Mono**.
+- **Cinematic Opening Sequence & Live WebGL Sculpture:**
+  - Skippable first-visit intro curtain (`IntroCurtain`) with masked monogram and color-wipe reveal.
+  - Lazy-loaded custom **GLSL raymarched SDF generative sculpture** (`HeroWebGLSculpture`) with pointer/touch tilt, IntersectionObserver pause, low-DPR mobile optimization, and a bespoke SVG fallback (`SculptureFallback`) when WebGL is unavailable or `prefers-reduced-motion` is enabled.
+- **Three Tailored Project Showcases:**
+  1. **AROXY School** — Interactive multi-screen browser window switching across 6 genuine captures (`dashboard.jpg`, `academics.jpg`, `report-cards.jpg`, `audit-trail.jpg`, `school-profile.jpg`, `auth-login.webp`).
+  2. **AROXY Technologies** — Theatrical video + stills stage featuring the lazy-loaded walkthrough video (`aroxy-technologies-demo.mp4`), poster fallback, and faithful preservation of the existing AROXY brand.
+  3. **Emirates High School** — Photography-led interactive gallery showcase celebrating real institutional photography, admissions UX, and academic pages.
+- **Interactive Engineering Universe:** SVG technology constellation + domain inspector covering Frontend, Mobile, Backend, Databases, and Tools with honest working statuses (`Experienced`, `Building`, `Practicing`, `Learning`).
+- **Kinetic Philosophy Manifesto & Editorial About Spread:** Interactive principle spotlight, expandable milestone timeline, and a dramatic closing contact scene (`"LET'S BUILD SOMETHING THAT MATTERS."`).
+- **Independent Native Mobile App:** A separate React Native + Expo application lives in [`mobile/`](mobile/README.md) with EAS Build configuration for Android `.apk`, Google Play Store `.aab`, and Apple App Store `.ipa`.
 
 ---
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js `>= 20.x`
-- npm `>= 10.x`
-
-### Installation
+## Commands
 
 ```bash
-git clone https://github.com/astronxom-coder/astron-portfolio.git
-cd astron-portfolio
-npm install
-```
-
-### Local Development
-
-```bash
-npm run dev
-```
-
-### Verification Commands
-
-```bash
-npm run typecheck      # Strict TypeScript check
-npm run lint           # ESLint static analysis
-npm run format:check   # Prettier formatting check
-npm run build          # Production typecheck + Vite bundle
-npm run preview        # Preview production build locally
+npm install           # Install dependencies
+npm run dev           # Local Vite development server
+npm run typecheck     # Strict TypeScript check
+npm run lint          # ESLint static analysis
+npm run format:check  # Prettier formatting check
+npm run build         # Production build (dist/)
+npm run preview       # Preview production bundle locally
 ```
 
 ---
 
-## Environment Configuration
+## Documentation
 
-This site requires **no API keys or backend secrets**. Only one optional public variable is supported for canonical SEO URLs:
-
-```bash
-cp .env.example .env.local
-```
-
-| Variable | Required | Description |
-| --- | --- | --- |
-| `VITE_SITE_URL` | Optional | Production canonical origin (e.g. `https://yourdomain.com`). |
-
-Never commit `.env`, `.env.local`, private keys, or service-role credentials.
-
----
-
-## Customizing Content & Assets
-
-All personal details, technologies, and project case studies are separated cleanly from UI components:
-
-- **Personal Profile, Contact & Timeline:** [`src/data/profile.ts`](src/data/profile.ts)
-- **Flagship Projects & Links:** [`src/data/projects.ts`](src/data/projects.ts)
-- **Engineering Capabilities:** [`src/data/technologies.ts`](src/data/technologies.ts)
-- **Engineering Philosophy:** [`src/data/philosophy.ts`](src/data/philosophy.ts)
-- **Media Assets:** See [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) and [`public/ASSETS_GUIDE.md`](public/ASSETS_GUIDE.md) for exact screenshot, portrait, video, and resume drop-in paths.
-
----
-
-## Native Mobile App (iOS & Android)
-
-A full native **React Native + Expo** mobile app lives in [`mobile/`](mobile/README.md) with offline-bundled project media, native tab & case-study stack navigation, 1024×1024 store icons, and preconfigured **EAS Build** profiles for direct Android `.apk`, Google Play Store `.aab`, and Apple App Store `.ipa` releases.
-
----
-
-## Architecture Overview
-
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the complete folder architecture, routing model, media fallback design, and motion strategy.
-
----
-
-## Deployment (Vercel)
-
-1. Push your repository to GitHub.
-2. Import the repository in [Vercel](https://vercel.com/).
-3. Keep the detected Vite settings:
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Optional: Set `VITE_SITE_URL` in Project Settings → Environment Variables to match your production domain.
-5. Update canonical URLs in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
-
-SPA rewrites for `/work/:slug` are preconfigured in [`vercel.json`](vercel.json).
-
----
-
-## License
-
-MIT License — see [`LICENSE`](LICENSE) (replace the copyright holder placeholder with your full name).
+- Architecture & motion system: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Content & asset customization: [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) and [`public/ASSETS_GUIDE.md`](public/ASSETS_GUIDE.md)
+- Native React Native Expo app: [`mobile/README.md`](mobile/README.md)
+- License: [`LICENSE`](LICENSE) (MIT)

@@ -1,71 +1,54 @@
-import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Code2, MapPin } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { ArrowDown, ArrowUpRight, Code2, MapPin, Sparkles } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { ensureGsapRegistered, gsap, isMobileTouchViewport } from '@/animations/gsapConfig';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useKampalaClock } from '@/hooks/useKampalaClock';
 import { Button } from '@/components/ui/Button';
-import { MediaFrame } from '@/components/ui/MediaFrame';
+import { SculptureFallback } from '@/features/hero/SculptureFallback';
 
-const HEADLINE_LINES = ['I BUILD DIGITAL', 'PRODUCTS THAT MOVE', 'IDEAS FORWARD.'] as const;
+const HeroWebGLSculpture = lazy(() => import('@/features/hero/HeroWebGLSculpture'));
 
-export function HeroSection() {
+interface HeroSectionProps {
+  introDone?: boolean;
+}
+
+export function HeroSection({ introDone = true }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
-  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const transitionBandRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const localTime = useKampalaClock(profile.location.timezone);
 
-  const hasHeroVideo = Boolean(profile.heroVideo?.webmSrc || profile.heroVideo?.mp4Src);
-
   useEffect(() => {
-    if (reducedMotion || isMobileTouchViewport() || !sectionRef.current) return;
+    if (!introDone || reducedMotion || isMobileTouchViewport() || !sectionRef.current) return;
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-      tl.from('.hero-meta-reveal', {
-        y: 16,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.08,
-      })
-        .from(
-          '.hero-headline-line',
-          {
-            yPercent: 105,
-            duration: 0.9,
-            stagger: 0.1,
-          },
-          '-=0.35',
-        )
-        .from(
-          '.hero-copy-reveal',
-          {
-            y: 22,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.1,
-          },
-          '-=0.5',
-        )
-        .from(
-          '.hero-portrait-mask',
-          {
-            clipPath: 'inset(12% 0% 100% 0%)',
-            scale: 1.05,
-            duration: 1.05,
-            ease: 'power3.out',
-          },
-          '-=0.75',
-        );
+      tl.from('.hero-split-word', {
+        yPercent: 112,
+        rotateZ: 2,
+        duration: 0.9,
+        stagger: 0.06,
+      }).from(
+        '.hero-stage-shell',
+        {
+          scale: 0.94,
+          duration: 0.85,
+          ease: 'power3.out',
+        },
+        '-=0.7',
+      );
 
-      // Subtle scroll-linked parallax on desktop
+      // Scene 4: Scroll-driven hero unfolding transition into Selected Work
       if (window.matchMedia('(min-width: 1024px)').matches) {
-        if (portraitWrapRef.current) {
-          gsap.to(portraitWrapRef.current, {
-            y: -36,
+        if (headlineRef.current) {
+          gsap.to(headlineRef.current, {
+            y: -52,
+            scale: 0.97,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -76,13 +59,27 @@ export function HeroSection() {
           });
         }
 
-        if (headlineRef.current) {
-          gsap.to(headlineRef.current, {
-            y: -18,
+        if (stageRef.current) {
+          gsap.to(stageRef.current, {
+            y: -80,
+            rotateZ: -3,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
+
+        if (transitionBandRef.current) {
+          gsap.to(transitionBandRef.current, {
+            xPercent: -12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'center top',
               end: 'bottom top',
               scrub: true,
             },
@@ -92,7 +89,7 @@ export function HeroSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [introDone, reducedMotion]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -104,49 +101,23 @@ export function HeroSection() {
       id="home"
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative overflow-hidden border-b border-ink/12 bg-ivory"
+      className="relative overflow-hidden bg-plum text-canvas"
     >
-      {/* Subtle architectural drafting grid background */}
+      {/* Layered studio atmosphere & architectural drafting grid */}
+      <div className="hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
-        className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-75"
+        className="bg-studio-grid-dark pointer-events-none absolute inset-0 opacity-60"
         aria-hidden="true"
       />
+      <div className="studio-grain pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      {/* Optional subtle video ambient backdrop (only active if user configures heroVideo) */}
-      {hasHeroVideo && !reducedMotion && profile.heroVideo && (
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.07]"
-          aria-hidden="true"
-        >
-          <video
-            className="h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={profile.heroVideo.posterSrc ?? undefined}
-          >
-            {profile.heroVideo.webmSrc && (
-              <source src={profile.heroVideo.webmSrc} type="video/webm" />
-            )}
-            {profile.heroVideo.mp4Src && <source src={profile.heroVideo.mp4Src} type="video/mp4" />}
-          </video>
-        </div>
-      )}
-
-      {/* Subtle architectural accent rules */}
-      <div
-        className="pointer-events-none absolute top-0 right-[8%] hidden h-full w-px bg-ink/[0.06] xl:block"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-[1360px] px-5 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-24 lg:px-12 lg:pt-14 lg:pb-28">
-        {/* Top Metadata & Availability Strip */}
-        <div className="hero-meta-reveal flex flex-wrap items-center justify-between gap-4 border-b border-ink/12 pb-5">
+      <div className="relative mx-auto max-w-[1400px] px-5 pt-7 pb-16 sm:px-8 sm:pt-10 sm:pb-24 lg:px-12 lg:pt-12 lg:pb-28">
+        {/* Top Metadata & Availability Rail */}
+        <div className="hero-stagger-meta flex flex-wrap items-center justify-between gap-4 border-b border-canvas/15 pb-5">
           <div className="flex flex-wrap items-center gap-3">
             {profile.availability.active && (
               <span
-                className="inline-flex items-center gap-2 border border-ink/15 bg-ink px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-ivory"
+                className="inline-flex items-center gap-2 border border-lime/35 bg-plum-deep/90 px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-canvas"
                 title={profile.availability.detail}
               >
                 <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -160,9 +131,9 @@ export function HeroSection() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
-            <span className="inline-flex items-center gap-1.5 text-ink">
-              <MapPin className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-muted-dark uppercase">
+            <span className="inline-flex items-center gap-1.5 text-canvas">
+              <MapPin className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
               {profile.location.country}
             </span>
             <span aria-hidden="true">/</span>
@@ -170,222 +141,192 @@ export function HeroSection() {
             <span className="hidden sm:inline" aria-hidden="true">
               /
             </span>
-            <span className="hidden sm:inline">PORTFOLIO 01</span>
+            <span className="hidden text-lavender sm:inline">0.3476° N · 32.5825° E</span>
           </div>
         </div>
 
-        {/* Main Editorial Hero Composition */}
-        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Left Typographic Narrative */}
-          <div className="lg:col-span-8">
-            <div className="hero-meta-reveal mb-6 flex flex-wrap items-center gap-2 font-mono text-xs tracking-[0.14em] text-electric uppercase">
-              {profile.positioningPillars.map((pillar, index) => (
-                <span key={pillar} className="inline-flex items-center gap-2">
-                  {index > 0 && (
-                    <span className="text-ink/30" aria-hidden="true">
-                      |
-                    </span>
-                  )}
-                  <span>{pillar}</span>
-                </span>
-              ))}
+        {/* Asymmetrical Main Editorial Stage */}
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-center lg:gap-8">
+          {/* Left Expressive Typographic Narrative */}
+          <div className="relative z-10 lg:col-span-7">
+            <div className="hero-stagger-meta mb-5 flex flex-wrap items-center gap-2.5">
+              <span className="bg-coral px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.16em] text-plum uppercase">
+                {profile.fullName}
+              </span>
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-lavender uppercase">
+                {profile.positioningPillars.map((pillar, i) => (
+                  <span key={pillar} className="inline-flex items-center gap-2">
+                    {i > 0 && (
+                      <span className="text-canvas/25" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                    <span>{pillar}</span>
+                  </span>
+                ))}
+              </div>
             </div>
 
+            {/* Scene 2 Oversized Expressive Split Headline */}
             <h1
               ref={headlineRef}
               aria-label={profile.heroHeadline}
-              className="font-display text-[clamp(2.55rem,6.8vw,5.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink"
+              className="font-art text-[clamp(1.75rem,7.2vw,4.85rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-canvas"
             >
-              {HEADLINE_LINES.map((line, index) => (
-                <span key={line} className="block overflow-hidden py-0.5">
-                  <span className="hero-headline-line block">
-                    {index === 1 ? (
-                      <>
-                        PRODUCTS THAT{' '}
-                        <span className="relative inline-block text-electric">MOVE</span>
-                      </>
-                    ) : (
-                      line
-                    )}
-                  </span>
-                </span>
-              ))}
+              <span className="block overflow-hidden py-0.5">
+                <span className="hero-split-word inline-block">I TURN</span>{' '}
+                <span className="hero-split-word inline-block text-coral">IDEAS</span>
+              </span>
+              <span className="block overflow-hidden py-0.5">
+                <span className="hero-split-word inline-block">INTO</span>{' '}
+                <span className="hero-split-word text-stroke-canvas inline-block">DIGITAL</span>
+              </span>
+              <span className="block overflow-hidden py-0.5">
+                <span className="hero-split-word inline-block text-lime">EXPERIENCES.</span>
+              </span>
             </h1>
 
-            <p className="hero-copy-reveal mt-8 max-w-2xl text-base leading-relaxed text-ink/80 sm:text-lg lg:text-xl">
+            <p className="hero-copy-block mt-7 max-w-xl text-base leading-relaxed text-canvas/80 sm:text-lg lg:text-xl">
               {profile.heroSupportingStatement}
             </p>
 
-            {/* Primary Calls to Action */}
-            <div className="hero-copy-reveal mt-9 flex flex-wrap items-center gap-4">
+            {/* Calls to Action */}
+            <div className="hero-copy-block mt-9 flex flex-wrap items-center gap-4">
               <Button
                 variant="primary"
                 size="lg"
                 onClick={() => scrollToSection('work')}
-                cursorLabel="WORK"
+                cursorLabel="EXPLORE"
               >
-                Explore My Work
+                Explore Selected Work
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
-                variant="outline"
+                variant="outline-light"
                 size="lg"
                 onClick={() => scrollToSection('contact')}
-                cursorLabel="TALK"
+                cursorLabel="CONNECT"
               >
-                Let&apos;s Connect
+                Let&apos;s Collaborate
               </Button>
             </div>
 
-            {/* Editorial Focus Pillars */}
-            <div className="hero-copy-reveal mt-12 grid gap-4 border-t border-ink/12 pt-7 sm:grid-cols-3">
+            {/* Studio Spec Footer Strip */}
+            <div className="hero-copy-block mt-12 grid gap-4 border-t border-canvas/15 pt-6 sm:grid-cols-3">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  01 / Architecture
+                <p className="font-mono text-[10px] tracking-[0.16em] text-lime uppercase">
+                  01 // SYSTEMS
                 </p>
-                <p className="mt-1.5 font-display text-sm font-semibold text-ink">
-                  Full-Stack &amp; Multi-Tenant SaaS
+                <p className="mt-1 font-display text-sm font-semibold text-canvas">
+                  Multi-Tenant SaaS &amp; PostgreSQL
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  02 / Craft
+                <p className="font-mono text-[10px] tracking-[0.16em] text-lavender uppercase">
+                  02 // INTERFACES
                 </p>
-                <p className="mt-1.5 font-display text-sm font-semibold text-ink">
-                  Type-Safe React &amp; Modern UI
+                <p className="mt-1 font-display text-sm font-semibold text-canvas">
+                  React, TypeScript &amp; Motion
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  03 / Impact
+                <p className="font-mono text-[10px] tracking-[0.16em] text-coral uppercase">
+                  03 // SOURCE CODE
                 </p>
-                <p className="mt-1.5 font-display text-sm font-semibold text-ink">
-                  Practical Real-World Products
-                </p>
+                {profile.contact.portfolioRepo.url && (
+                  <a
+                    href={profile.contact.portfolioRepo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-canvas underline-offset-4 transition-colors hover:text-lime hover:underline"
+                  >
+                    <Code2 className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
+                    Public Portfolio Repo
+                  </a>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Right Editorial Visual: Portrait (when supplied) or Bespoke Engineer Dossier */}
-          <div ref={portraitWrapRef} className="lg:col-span-4">
-            <div className="hero-portrait-mask relative">
-              {profile.portrait.hasAsset ? (
-                <div className="border border-ink/15 bg-white p-3 shadow-[0_24px_60px_-30px_rgba(16,24,39,0.22)]">
-                  <MediaFrame
-                    src={profile.portrait.src}
-                    hasAsset={profile.portrait.hasAsset}
-                    alt={profile.portrait.alt}
-                    surfaceLabel="PORTRAIT"
-                    caption={profile.portrait.caption}
-                    placeholderSpec={profile.portrait.placeholderInstructions}
-                    aspectRatio="4/5"
-                    theme="light"
-                    priority
-                  />
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-ink/10 pt-3">
-                    <div>
-                      <p className="font-display text-sm font-semibold text-ink">
-                        {profile.fullName}
-                      </p>
-                      <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">
-                        {profile.location.regionLabel}
-                      </p>
-                    </div>
-                    <span className="inline-flex h-7 items-center bg-lime px-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-ink uppercase">
-                      ENGINEER
-                    </span>
-                  </div>
-                </div>
+          {/* Scene 3: Interactive WebGL Generative Sculpture Stage */}
+          <div ref={stageRef} className="relative lg:col-span-5">
+            <div className="hero-stage-shell relative mx-auto aspect-square w-full max-w-[460px] border border-canvas/15 bg-plum-deep/75 p-4">
+              {/* Architectural corner ticks */}
+              <span
+                className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t-2 border-l-2 border-coral"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t-2 border-r-2 border-lime"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-2 border-l-2 border-lavender"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute right-2.5 bottom-2.5 h-3.5 w-3.5 border-r-2 border-b-2 border-coral"
+                aria-hidden="true"
+              />
+
+              {/* Top Overlay Spec */}
+              <div className="pointer-events-none absolute top-5 right-5 left-5 z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase">
+                <span className="inline-flex items-center gap-1.5 text-lime">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  GLSL // LIVE SCULPTURE
+                </span>
+                <span className="text-muted-dark">INTERACTIVE</span>
+              </div>
+
+              {/* Lazy-loaded Custom GLSL Raymarched WebGL Centerpiece (mounts smoothly once intro curtain clears) */}
+              {introDone ? (
+                <Suspense fallback={<SculptureFallback />}>
+                  <HeroWebGLSculpture />
+                </Suspense>
               ) : (
-                <div className="relative overflow-hidden border border-ink bg-ink text-ivory shadow-[0_28px_70px_-32px_rgba(16,24,39,0.45)]">
-                  <div
-                    className="bg-editorial-grid-dark pointer-events-none absolute inset-0 opacity-60"
-                    aria-hidden="true"
-                  />
-                  {/* Corner registration accents */}
-                  <span
-                    className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-lime"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-lime"
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative flex flex-col justify-between p-6 sm:p-7">
-                    <div className="flex items-start justify-between gap-4 border-b border-ivory/15 pb-5">
-                      <div className="flex h-14 w-14 items-center justify-center border border-ivory/20 bg-electric font-display text-xl font-bold tracking-tight text-white">
-                        {profile.monogram}
-                      </div>
-                      <div className="text-right font-mono text-[10px] tracking-[0.14em] text-muted-dark uppercase">
-                        <p className="text-lime">ENGINEER DOSSIER</p>
-                        <p className="mt-1">0.3476° N · 32.5825° E</p>
-                      </div>
-                    </div>
-
-                    <div className="py-7">
-                      <p className="font-mono text-[11px] tracking-[0.16em] text-muted-dark uppercase">
-                        Identity
-                      </p>
-                      <p className="mt-1.5 font-display text-3xl font-bold tracking-tight text-ivory">
-                        {profile.fullName}
-                      </p>
-                      <p className="mt-2 text-sm leading-relaxed text-ivory/75">
-                        Full-stack software engineer crafting multi-tenant SaaS platforms and
-                        dependable web products from Uganda.
-                      </p>
-                    </div>
-
-                    <dl className="space-y-3 border-y border-ivory/15 py-5 font-mono text-xs">
-                      <div className="flex items-center justify-between gap-3">
-                        <dt className="text-muted-dark uppercase">Flagship</dt>
-                        <dd className="font-medium text-ivory">AROXY School · SaaS</dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-3">
-                        <dt className="text-muted-dark uppercase">Core Stack</dt>
-                        <dd className="font-medium text-ivory">React · TS · PostgreSQL</dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-3">
-                        <dt className="text-muted-dark uppercase">Live Systems</dt>
-                        <dd className="font-medium text-lime">03 Shipped Products</dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-3">
-                        <dt className="text-muted-dark uppercase">Local Time</dt>
-                        <dd className="font-medium text-ivory">Kampala · {localTime} EAT</dd>
-                      </div>
-                    </dl>
-
-                    {profile.contact.portfolioRepo.url && (
-                      <a
-                        href={profile.contact.portfolioRepo.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group mt-5 flex items-center justify-between border border-ivory/20 bg-ivory/5 px-4 py-3 font-mono text-[11px] tracking-[0.1em] text-ivory uppercase transition-colors hover:border-lime hover:text-lime"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Code2 className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
-                          Inspect Public Portfolio Repo
-                        </span>
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                <SculptureFallback />
               )}
+
+              {/* Bottom Caption Overlay */}
+              <div className="pointer-events-none absolute right-5 bottom-4 left-5 z-10 flex items-center justify-between border-t border-canvas/12 pt-3 font-mono text-[10px] tracking-[0.12em] text-muted-dark uppercase">
+                <span>MOVE POINTER TO TILT</span>
+                <span className="text-canvas">03 FLAGSHIP PROJECTS</span>
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection('work')}
-              className="mt-6 hidden cursor-pointer items-center gap-2 font-mono text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:text-electric lg:inline-flex"
-            >
-              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-              Scroll to Selected Projects
-            </button>
+            <div className="mt-5 flex justify-center lg:justify-end">
+              <button
+                type="button"
+                onClick={() => scrollToSection('work')}
+                className="inline-flex cursor-pointer items-center gap-2 font-mono text-xs tracking-[0.15em] text-lime uppercase transition-colors hover:text-canvas"
+              >
+                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                Unfold Selected Work
+              </button>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Scene 4: Expressive Chapter Transition Kinetic Ribbon */}
+      <div
+        className="relative overflow-hidden border-y border-canvas/15 bg-coral py-3.5 text-plum"
+        aria-hidden="true"
+      >
+        <div
+          ref={transitionBandRef}
+          className="flex w-max items-center gap-8 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase animate-marquee"
+        >
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <span key={idx} className="inline-flex items-center gap-8">
+              <span>01 AROXY SCHOOL · MULTI-TENANT SAAS</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-plum" />
+              <span>02 AROXY TECHNOLOGIES · BRAND &amp; ECOSYSTEM</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-plum" />
+              <span>03 EMIRATES HIGH SCHOOL · INSTITUTIONAL UX</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-plum" />
+            </span>
+          ))}
         </div>
       </div>
     </section>

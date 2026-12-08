@@ -21,7 +21,7 @@ export const projects: readonly ProjectCaseStudy[] = [
       'A multi-tenant school management SaaS platform designed to simplify school administration, academic records, role-based operations, and structured reporting for schools in Uganda.',
     role: 'Full-Stack Software Engineer & Product Builder',
     context: 'SaaS Product Architecture · Ugandan Education Environment',
-    accentColor: '#315CFF',
+    accentColor: '#FF604A',
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-Level Security', 'Tailwind CSS'],
     technicalThemes: [
       'React & TypeScript application architecture',
@@ -186,11 +186,11 @@ export const projects: readonly ProjectCaseStudy[] = [
         placeholderNote: 'Add the live AROXY School URL in src/data/projects.ts when ready.',
       },
       github: {
-        label: 'Private Production Repo',
+        label: 'Private Repository',
         url: null,
         visibility: 'private',
         placeholderNote:
-          'Proprietary production SaaS codebase — architecture details and live pilot access are featured here.',
+          'Private codebase — live pilot demo, genuine interface captures, and architecture breakdown are presented here.',
       },
     },
   },
@@ -207,7 +207,7 @@ export const projects: readonly ProjectCaseStudy[] = [
     context: 'Corporate Software Company Web Platform',
     brandNote:
       'Displayed faithfully with the existing AROXY Technologies brand identity preserved — no logo or brand redesign applied.',
-    accentColor: '#101827',
+    accentColor: '#A78BFA',
     stack: [
       'React',
       'Component Architecture',
@@ -341,11 +341,11 @@ export const projects: readonly ProjectCaseStudy[] = [
         placeholderNote: 'Add the live AROXY Technologies URL in src/data/projects.ts when ready.',
       },
       github: {
-        label: 'Private Production Repo',
+        label: 'Private Repository',
         url: null,
         visibility: 'private',
         placeholderNote:
-          'Proprietary production SaaS codebase — architecture details and live pilot access are featured here.',
+          'Private codebase — live pilot demo, genuine interface captures, and architecture breakdown are presented here.',
       },
     },
   },
@@ -360,7 +360,7 @@ export const projects: readonly ProjectCaseStudy[] = [
       'A client-facing school website developed with React and TypeScript to present Emirates High School with structured institutional UX, clear admissions pathways, and responsive layouts.',
     role: 'Frontend Software Engineer (Client Project)',
     context: 'Client-Facing Educational Institution Website',
-    accentColor: '#315CFF',
+    accentColor: '#FF604A',
     stack: [
       'React',
       'TypeScript',
@@ -510,11 +510,11 @@ export const projects: readonly ProjectCaseStudy[] = [
           'Add the live Emirates High School URL in src/data/projects.ts when ready.',
       },
       github: {
-        label: 'Private Production Repo',
+        label: 'Private Repository',
         url: null,
         visibility: 'private',
         placeholderNote:
-          'Proprietary production SaaS codebase — architecture details and live pilot access are featured here.',
+          'Private codebase — live pilot demo, genuine interface captures, and architecture breakdown are presented here.',
       },
     },
   },

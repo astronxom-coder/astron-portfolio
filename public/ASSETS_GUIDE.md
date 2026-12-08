@@ -1,10 +1,14 @@
-# Public Assets Guide
+# Public Assets Map
 
-Drop authentic media assets into these folders, then set the matching `hasAsset: true` flag in `src/data/profile.ts` or `src/data/projects.ts` to replace the editorial media slots across the portfolio:
+Verified media assets served statically from `public/`:
 
-- `public/images/portrait.webp` — Your professional portrait (4:5 ratio, e.g. 900x1125px)
-- `public/projects/aroxy-school/` — `dashboard.webp`, `auth-login.webp`, `academics.webp`, `reporting.webp`
+- `public/projects/aroxy-school/` — `dashboard.jpg`, `academics.jpg`, `report-cards.jpg`, `audit-trail.jpg`, `school-profile.jpg`, `auth-login.webp`
 - `public/projects/aroxy-technologies/` — `hero.webp`, `products.webp`, `responsive.webp`
 - `public/projects/emirates-high-school/` — `homepage.webp`, `admissions.webp`, `campus-photography.webp`, `responsive.webp`
-- `public/videos/` — Optional `.webm` and `.mp4` walkthrough demos (configure paths in `src/data/projects.ts`)
-- `public/resume/` — Place your resume PDF here (e.g. `resume.pdf`) and set `profile.contact.resume.url = '/resume/resume.pdf'` in `src/data/profile.ts`
+- `public/videos/` — `aroxy-technologies-demo.mp4`
+- `public/icons/` — `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`
+- `public/og-image.png`, `public/og-image.svg`, `public/favicon.svg`, `public/manifest.webmanifest`, `public/sw.js`
+
+Optional future drop-ins:
+- `public/images/portrait.webp` (flip `profile.portrait.hasAsset = true` in `src/data/profile.ts`)
+- `public/resume/resume.pdf` (set `profile.contact.resume.url = '/resume/resume.pdf'` in `src/data/profile.ts`)

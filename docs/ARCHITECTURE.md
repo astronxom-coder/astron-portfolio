@@ -1,68 +1,50 @@
 # Portfolio Architecture
 
-## Directory Structure
+## Overview
+
+The web portfolio is organized as a feature-based React 19 + strict TypeScript application powered by Vite 6 and Tailwind CSS 4. The separate React Native + Expo app lives independently in `mobile/` and shares no build dependencies with the web bundle.
+
+## Directory Layout
 
 ```text
 src/
 ├── app/
-│   ├── App.tsx                  # Root providers (ErrorBoundary, MotionConfig)
-│   └── router.tsx               # Route tree with lazy-loaded case studies & 404
+│   ├── App.tsx                       # ErrorBoundary + Framer Motion reducedMotion config
+│   └── router.tsx                    # React Router v7 with lazy-loaded case studies & 404
 ├── animations/
-│   ├── gsapConfig.ts            # Idempotent GSAP + ScrollTrigger setup
-│   └── motionPresets.ts         # Shared Framer Motion curves & page transitions
+│   ├── gsapConfig.ts                 # GSAP + ScrollTrigger setup (ignoreMobileResize: true)
+│   └── motionPresets.ts              # Shared Framer Motion curves & route transitions
 ├── components/
-│   ├── layout/
-│   │   ├── CustomCursor.tsx     # Desktop fine-pointer magnetic cursor indicator
-│   │   ├── ErrorBoundary.tsx    # Graceful UI error recovery
-│   │   ├── Footer.tsx           # Editorial footer with Uganda local time
-│   │   ├── Navbar.tsx           # Responsive header + accessible mobile drawer
-│   │   ├── PageLayout.tsx       # Shared semantic shell + skip link
-│   │   └── SmoothScrollProvider.tsx # Desktop Lenis synced to GSAP ticker
-│   └── ui/
-│       ├── Button.tsx           # Polymorphic magnetic CTA button
-│       ├── MediaFrame.tsx       # Authentic media loader + editorial slot fallback
-│       ├── ProjectCard.tsx      # Flagship project preview card
-│       ├── SectionHeading.tsx   # Indexed editorial section header
-│       ├── TechnologyBadge.tsx  # Honest status-labeled capability card/tag
-│       └── VideoShowcase.tsx    # Lazy-loaded WebM/MP4/poster player
+│   ├── layout/                       # Navbar, Footer, PageLayout, CustomCursor, SmoothScrollProvider, ErrorBoundary
+│   └── ui/                           # Button, SectionHeading, ChapterTransition, MediaFrame, VideoShowcase, TechnologyBadge, InstallAppPrompt
 ├── data/
-│   ├── navigation.ts            # Primary navigation items
-│   ├── philosophy.ts            # Five core engineering principles
-│   ├── profile.ts               # Editable personal metadata, bio, contact, timeline
-│   ├── projects.ts              # Flagship project case studies & media slots
-│   └── technologies.ts          # Categorized stack with honest proficiency labels
+│   ├── navigation.ts                 # Primary navigation links
+│   ├── philosophy.ts                 # Five engineering principles
+│   ├── profile.ts                    # ASTRON XOM profile, contact channels, timeline
+│   ├── projects.ts                   # Flagship case studies & verified public media paths
+│   └── technologies.ts               # Categorized stack with honest status labels
 ├── features/
-│   ├── about/                   # AboutSection + PhilosophySection
-│   ├── contact/                 # ContactSection + client-side brief composer
-│   ├── hero/                    # HomePage + HeroSection
-│   ├── not-found/               # Editorial 404 route
-│   ├── projects/                # SelectedProjectsSection + ProjectDetailPage + ScreenshotGallery
-│   └── skills/                  # CapabilitiesSection with interactive category tabs
-├── hooks/
-│   ├── useActiveSection.ts      # IntersectionObserver scrollspy for navigation
-│   ├── useDocumentMeta.ts       # Per-route title, description, OG & canonical sync
-│   ├── useKampalaClock.ts       # Live East Africa Time (EAT) formatter
-│   └── useReducedMotion.ts      # Reactive prefers-reduced-motion media query hook
-├── lib/
-│   ├── links.ts                 # Safe URL/email placeholder guards & mailto builder
-│   └── seo.ts                   # Canonical URL resolver
-├── styles/
-│   ├── tokens.css               # Design system custom properties
-│   └── index.css                # Tailwind v4 theme tokens & reduced-motion CSS
-└── types/
-    └── portfolio.ts             # Strict TypeScript domain interfaces
+│   ├── hero/                         # HomePage, IntroCurtain, HeroSection, HeroWebGLSculpture (lazy), SculptureFallback
+│   ├── projects/                     # SelectedProjectsSection, AroxySchoolShowcase, AroxyTechShowcase, EmiratesSchoolShowcase, ProjectDetailPage, ScreenshotGallery
+│   ├── skills/                       # CapabilitiesSection (Interactive SVG Constellation + Inspector)
+│   ├── about/                        # AboutSection (Editorial Spread + Interactive Timeline), PhilosophySection (Kinetic Manifesto)
+│   ├── contact/                      # ContactSection (Closing Scene + Inquiry Brief Composer)
+│   └── not-found/                    # Editorial 404 route
+├── hooks/                            # useReducedMotion, useActiveSection, useDocumentMeta, useKampalaClock, usePwaInstall
+├── lib/                              # links.ts, seo.ts
+├── styles/                           # tokens.css, index.css
+└── types/                            # portfolio.ts
 ```
 
-## Key Architectural Decisions
+## Motion & Visual Engineering Strategy
 
-### 1. Separation of Content & Presentation
-All editable identity fields, project metadata, links, and capability statuses live in `src/data/`. Components consume strictly typed structures from `src/types/portfolio.ts`, allowing updates without touching layout or animation logic.
-
-### 2. Honest Media & Placeholder Architecture
-`MediaFrame` attempts to render real project screenshots and portrait photography from `public/`. When an asset has not been supplied yet, it displays an architectural **Media Slot** frame labeled with the exact target path rather than presenting fabricated UI as real work.
-
-### 3. Performance & Low-End Mobile Discipline
-- Secondary routes (`ProjectDetailPage`, `NotFoundPage`) are lazy-loaded with `React.lazy`.
-- Vendor chunks (`react`, `framer-motion`, `gsap`/`lenis`, `lucide-react`) are split in `vite.config.ts`.
-- Lenis smooth scrolling and the custom desktop cursor are only initialized on fine-pointer desktop devices (`(pointer: fine)`) and disabled whenever `prefers-reduced-motion: reduce` is active.
-- Video demonstrations use `IntersectionObserver` lazy loading with WebM primary sources, MP4 fallbacks, and poster frames.
+1. **Zero-Dependency Custom GLSL WebGL Sculpture (`HeroWebGLSculpture.tsx`):**
+   - Dynamically imported via `React.lazy` so initial page parse stays fast.
+   - Renders a custom SDF raymarched liquid-prism geometry using native WebGL1 shaders.
+   - Automatically pauses `requestAnimationFrame` when offscreen (`IntersectionObserver`) or backgrounded (`document.hidden`), caps DPR on mobile, and falls back to `SculptureFallback.tsx` (SVG) on WebGL errors or `prefers-reduced-motion`.
+2. **Coordinated GSAP + Framer Motion + Lenis:**
+   - Desktop fine-pointer devices run Lenis synchronized to `gsap.ticker` alongside GSAP ScrollTrigger timelines, scrubbed hero transitions, and chapter bridges.
+   - Mobile/touch viewports bypass heavy ScrollTrigger scrubbing (`ignoreMobileResize: true` + viewport detection) and deliver responsive, GPU-friendly Framer Motion & CSS animations instead, preventing scroll stalls on low-powered Android devices.
+3. **Genuine Media Discipline:**
+   - All project screenshots and the AROXY Technologies MP4 demo reside in `public/projects/` and `public/videos/`.
+   - Video elements lazy-load via `IntersectionObserver`, pause automatically offscreen, display poster fallbacks, and skip caching in `public/sw.js` to protect mobile storage.

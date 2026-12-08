@@ -32,11 +32,11 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center border border-ivory/25 bg-ivory font-display text-sm font-bold text-ink">
+              <span className="flex h-10 w-10 items-center justify-center bg-coral font-art text-sm font-extrabold text-plum">
                 {profile.monogram}
               </span>
               <div>
-                <p className="font-display text-base font-semibold tracking-tight text-ivory">
+                <p className="font-art text-base font-bold tracking-tight text-ivory">
                   {profile.fullName}
                 </p>
                 <p className="font-mono text-[11px] text-muted-dark">{profile.professionalTitle}</p>

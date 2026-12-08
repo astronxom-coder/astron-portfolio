@@ -20,11 +20,11 @@ export function InstallAppPrompt() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-          className="fixed right-4 bottom-4 left-4 z-30 mx-auto max-w-md border border-ivory/20 bg-ink p-4 text-ivory shadow-2xl sm:left-auto"
+          className="fixed right-4 bottom-4 left-4 z-30 mx-auto max-w-md border border-ivory/20 bg-ink p-4 text-ivory shadow-2xl lg:hidden"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-ivory/20 bg-electric font-display text-xs font-bold text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-coral font-art text-xs font-extrabold text-plum">
                 AX
               </span>
               <div>

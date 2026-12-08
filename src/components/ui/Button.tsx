@@ -2,7 +2,7 @@ import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-type ButtonVariant = 'primary' | 'dark' | 'outline' | 'outline-light' | 'ghost';
+type ButtonVariant = 'primary' | 'lime' | 'dark' | 'outline' | 'outline-light' | 'ghost';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface SharedButtonProps {
@@ -41,13 +41,14 @@ export type ButtonProps = LinkButtonProps | AnchorButtonProps | NativeButtonProp
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-electric text-white border border-electric hover:bg-electric-hover hover:border-electric-hover',
-  dark: 'bg-ink text-ivory border border-ink hover:bg-ink-soft',
+    'bg-coral text-plum font-semibold border border-coral hover:bg-coral-hover hover:border-coral-hover hover:text-white',
+  lime: 'bg-lime text-plum font-semibold border border-lime hover:bg-coral hover:border-coral hover:text-white',
+  dark: 'bg-plum text-canvas border border-plum hover:bg-plum-soft',
   outline:
-    'bg-transparent text-ink border border-ink/25 hover:border-ink hover:bg-ink hover:text-ivory',
+    'bg-transparent text-plum border border-plum/30 hover:border-plum hover:bg-plum hover:text-canvas',
   'outline-light':
-    'bg-transparent text-ivory border border-ivory/25 hover:border-ivory hover:bg-ivory hover:text-ink',
-  ghost: 'bg-transparent text-ink border border-transparent hover:bg-ink/5',
+    'bg-transparent text-canvas border border-canvas/30 hover:border-lime hover:bg-lime hover:text-plum',
+  ghost: 'bg-transparent text-plum border border-transparent hover:bg-plum/5',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -87,7 +88,7 @@ export function Button(props: ButtonProps) {
   };
 
   const classes = [
-    'inline-flex items-center justify-center gap-2.5 font-display font-medium transition-colors duration-200 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-electric',
+    'inline-flex items-center justify-center gap-2.5 font-display font-medium transition-colors duration-200 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-coral',
     variantStyles[variant],
     sizeStyles[size],
     className,
@@ -130,7 +131,7 @@ export function Button(props: ButtonProps) {
         disabled={props.disabled}
         onClick={props.onClick}
         aria-label={props.ariaLabel}
-        className={`${classes} disabled:opacity-45 disabled:cursor-not-allowed`}
+        className={`${classes} disabled:cursor-not-allowed disabled:opacity-45`}
         {...cursorAttrs}
       >
         {children}

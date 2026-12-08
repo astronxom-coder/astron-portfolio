@@ -2,17 +2,31 @@
 @import './tokens.css';
 
 @theme {
-  --color-ink: #101827;
-  --color-ink-soft: #1a2436;
-  --color-ink-deep: #0b111c;
-  --color-ivory: #f5f3ee;
-  --color-ivory-muted: #eae6dc;
-  --color-electric: #315cff;
-  --color-electric-hover: #2149e0;
-  --color-lime: #c7f36b;
-  --color-muted: #788294;
-  --color-muted-dark: #9ba5b8;
+  /* New Art-Directed Palette */
+  --color-plum: #171326;
+  --color-plum-soft: #221c38;
+  --color-plum-deep: #0e0b1a;
+  --color-coral: #ff604a;
+  --color-coral-hover: #ea4b35;
+  --color-lavender: #a78bfa;
+  --color-lavender-deep: #7c5ce6;
+  --color-canvas: #f8f4ec;
+  --color-canvas-muted: #ede6d8;
+  --color-lime: #d8ff64;
+  --color-muted: #665f7a;
+  --color-muted-dark: #b4adca;
 
+  /* Legacy aliases mapped seamlessly to the new palette */
+  --color-ink: #171326;
+  --color-ink-soft: #221c38;
+  --color-ink-deep: #0e0b1a;
+  --color-ivory: #f8f4ec;
+  --color-ivory-muted: #ede6d8;
+  --color-electric: #ff604a;
+  --color-electric-hover: #ea4b35;
+
+  /* Typography Families */
+  --font-art: 'Syne', 'Space Grotesk', system-ui, sans-serif;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -20,8 +34,8 @@
 
 @layer base {
   html {
-    background-color: var(--color-ivory);
-    color: var(--color-ink);
+    background-color: var(--color-plum);
+    color: var(--color-plum);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
@@ -29,7 +43,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* When Lenis takes over on desktop, avoid conflicting native smooth scroll */
   html.lenis,
   html.lenis body {
     height: auto;
@@ -42,6 +55,7 @@
   body {
     overflow-x: clip;
     min-height: 100vh;
+    background-color: var(--color-canvas);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -56,53 +70,104 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-electric);
+    outline: 2px solid var(--color-coral);
     outline-offset: 3px;
   }
 }
 
-/* Editorial architectural grid backdrop */
-.bg-editorial-grid {
+/* Expressive Art-Directed Grids & Textures */
+.bg-studio-grid-light {
   background-image:
-    linear-gradient(to right, rgba(16, 24, 39, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 24, 39, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(23, 19, 38, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 19, 38, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.bg-editorial-grid-dark {
+.bg-studio-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(245, 243, 238, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 243, 238, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(248, 244, 236, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 244, 236, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Editorial hairline divider */
-.editorial-rule {
-  border-color: var(--rule-light);
+/* Editorial radial color blooms (subtle atmospheric depth, not generic gradients) */
+.hero-atmosphere {
+  background-image:
+    radial-gradient(circle at 76% 36%, rgba(167, 139, 250, 0.16), transparent 46%),
+    radial-gradient(circle at 22% 82%, rgba(255, 96, 74, 0.14), transparent 44%),
+    radial-gradient(circle at 60% 85%, rgba(216, 255, 100, 0.07), transparent 36%);
 }
 
-.editorial-rule-dark {
-  border-color: var(--rule-dark);
+/* Subtle architectural grain overlay via lightweight CSS SVG data URI */
+.studio-grain {
+  background-image: radial-gradient(rgba(248, 244, 236, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
 }
 
-/* Custom desktop cursor active state (only applied on fine pointers) */
-@media (pointer: fine) {
-  body.has-custom-cursor {
-    cursor: auto;
+/* Text stroke outline utility for oversized editorial display art */
+.text-stroke-canvas {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(248, 244, 236, 0.45);
+}
+
+.text-stroke-plum {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(23, 19, 38, 0.35);
+}
+
+/* Mobile-safe lightweight CSS keyframes */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
   }
 }
 
-/* Skip to content accessibility link */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
+
+/* Skip link for keyboard accessibility */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 1rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background-color: var(--color-ink);
-  color: var(--color-ivory);
+  background-color: var(--color-lime);
+  color: var(--color-plum);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
+  font-weight: 600;
   transition: top 0.2s ease;
 }
 
@@ -114,6 +179,12 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+
+  .animate-float-slow,
+  .animate-orbit-slow,
+  .animate-marquee {
+    animation: none !important;
   }
 
   *,
